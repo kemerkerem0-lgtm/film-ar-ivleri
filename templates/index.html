@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>film notlarım</title>
+    <style>
+        /* GENEL TASARIM */
+        body { 
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; 
+            background: #0f172a; color: white; margin: 0; padding: 10px; 
+            display: flex; flex-direction: column; align-items: center;
+        }
+        .container { max-width: 600px; width: 100%; }
+
+        /* REKLAM ALANLARI */
+        .reklam-konteynir {
+            width: 100%; margin: 15px 0; display: flex; justify-content: center;
+        }
+        .banner-reklam {
+            position: relative; width: 100%; border: 2px solid #e94560;
+            border-radius: 12px; overflow: hidden; transition: transform 0.3s;
+            box-shadow: 0 4px 15px rgba(233, 69, 96, 0.3);
+        }
+        .banner-reklam:hover { transform: scale(1.01); }
+        .reklam-badge {
+            position: absolute; top: 0; right: 0; background: #e94560;
+            color: white; font-size: 10px; padding: 4px 8px; font-weight: bold;
+            border-bottom-left-radius: 8px; z-index: 10;
+        }
+        .banner-reklam img { display: block; width: 100%; height: auto; }
+
+        /* ÖNERİ KUTUSU */
+        .oneri-kutusu { 
+            background: linear-gradient(135deg, #1e293b 0%, #334155 100%);
+            padding: 25px; border-radius: 20px; text-align: center; 
+            margin-bottom: 25px; border: 1px solid #38bdf8;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.5);
+        }
+        .oneri-kutusu h1 { color: #fbbf24; margin: 10px 0 0 0; font-size: 28px; }
+
+        /* FORM ALANI */
+        .not-ekle { 
+            background: #1e293b; padding: 20px; border-radius: 15px; 
+            margin-bottom: 20px; border: 1px solid #475569;
+        }
+        input, textarea { 
+            width: 100%; padding: 12px; margin: 8px 0; border-radius: 8px; 
+            border: 1px solid #334155; background: #0f172a; color: white; box-sizing: border-box;
+        }
+        button { 
+            background: #38bdf8; color: #0f172a; border: none; width: 100%;
+            padding: 12px; border-radius: 8px; cursor: pointer; font-weight: bold;
+            font-size: 16px; transition: 0.3s;
+        }
+        button:hover { background: #7dd3fc; }
+
+        /* FİLM LİSTESİ */
+        .film-liste { list-style: none; padding: 0; }
+        .film-item { 
+            background: #1e293b; padding: 15px; border-radius: 12px; 
+            margin-bottom: 12px; border-left: 6px solid #38bdf8;
+            animation: fadeIn 0.5s ease;
+        }
+        @keyframes fadeIn { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    
+    <div class="reklam-konteynir">
+        <a href="https://github.com" target="_blank" style="text-decoration: none;">
+            <div class="banner-reklam">
+                <div class="reklam-badge">SPONSORLU</div>
+                <img src="https://via.placeholder.com/728x90/e94560/ffffff?text=KEREM+DEVELOPER+TOOLS+-+Hemen+Indir!" alt="Reklam">
+            </div>
+        </a>
+    </div>
+
+    <div class="oneri-kutusu">
+        <span style="color: #94a3b8; font-weight: bold; text-transform: uppercase;">Günün Film Önerisi</span>
+        <h1>{{ oneri }}</h1>
+    </div>
+
+    <div class="not-ekle">
+        <h3 style="margin-top: 0; color: #38bdf8;">🎬 Film Günlüğüm</h3>
+        <form method="POST">
+            <input type="text" name="film_adi" placeholder="Filmin adını yaz..." required>
+            <textarea name="film_notu" rows="3" placeholder="Film hakkında kısa bir not bırak..."></textarea>
+            <button type="submit">Listeme Kaydet</button>
+        </form>
+    </div>
+
+    <div class="reklam-konteynir">
+        <div style="width: 100%; height: 100px; background: #334155; border-radius: 12px; display: flex; align-items: center; justify-content: center; color: #94a3b8; border: 1px dashed #475569;">
+            <span>Bu reklam alanı kiralıktır: kerem@mail.com</span>
+        </div>
+    </div>
+
+    <h3 style="border-bottom: 2px solid #334155; padding-bottom: 10px;">📚 İzlediğim Filmler</h3>
+    <ul class="film-liste">
+        {% for film in notlar %}
+        <li class="film-item">
+            <div style="font-weight: bold; font-size: 18px; color: #fbbf24;">{{ film.ad }}</div>
+            <div style="color: #cbd5e1; margin-top: 5px; font-size: 14px;">{{ film.not }}</div>
+        </li>
+        {% endfor %}
+    </ul>
+
+</div>
+
+</body>
+</html>
